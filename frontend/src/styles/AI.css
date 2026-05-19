@@ -1,0 +1,49 @@
+.ai-box {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.ai-box input {
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 8px;
+
+  margin: 20px 0;
+}
+
+.ai-box button {
+  background: #2563eb;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.ai-result {
+  margin-top: 30px;
+
+  background: #f8fafc;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  white-space: pre-wrap;
+
+  line-height: 1.8;
+}
