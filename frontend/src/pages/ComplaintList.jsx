@@ -18,20 +18,35 @@ function ComplaintList() {
 
   const [category, setCategory] =
     useState("");
+  const [message, setMessage] =
+    useState("");
 
   const fetchComplaints =
     async () => {
       try {
+        setMessage("");
+
         const res =
           await API.get(
-            "/complaints"
+            "/complaints",
+            {
+              params: {
+                location:
+                  search || undefined,
+                category:
+                  category || undefined,
+              },
+            }
           );
 
         setComplaints(
           res.data
         );
       } catch (error) {
-        console.log(error);
+        setMessage(
+          error.response?.data?.message ||
+            "Could not load complaints."
+        );
       }
     };
 
@@ -52,7 +67,12 @@ function ComplaintList() {
             );
           }
         } catch (error) {
-          console.log(error);
+          if (isMounted) {
+            setMessage(
+              error.response?.data?.message ||
+                "Could not load complaints."
+            );
+          }
         }
       };
 
@@ -63,21 +83,6 @@ function ComplaintList() {
     };
   }, []);
 
-  const filteredComplaints =
-    complaints.filter(
-      (complaint) =>
-        complaint.location
-          .toLowerCase()
-          .includes(
-            search.toLowerCase()
-          ) &&
-        complaint.category
-          .toLowerCase()
-          .includes(
-            category.toLowerCase()
-          )
-    );
-
   const deleteComplaint =
     async (id) => {
       try {
@@ -87,7 +92,10 @@ function ComplaintList() {
 
         fetchComplaints();
       } catch (error) {
-        console.log(error);
+        setMessage(
+          error.response?.data?.message ||
+            "Could not delete complaint."
+        );
       }
     };
 
@@ -121,10 +129,23 @@ function ComplaintList() {
             )
           }
         />
+
+        <button
+          className="filter-btn"
+          onClick={fetchComplaints}
+        >
+          Apply
+        </button>
       </div>
 
+      {message && (
+        <p className="page-message error">
+          {message}
+        </p>
+      )}
+
       <div className="complaint-grid">
-        {filteredComplaints.map(
+        {complaints.map(
           (complaint) => (
             <ComplaintCard
               key={

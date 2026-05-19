@@ -8,6 +8,8 @@ import API from "../api/api";
 function ComplaintStatus() {
   const [complaints, setComplaints] =
     useState([]);
+  const [message, setMessage] =
+    useState("");
 
   const fetchComplaints =
     async () => {
@@ -21,7 +23,10 @@ function ComplaintStatus() {
           res.data
         );
       } catch (error) {
-        console.log(error);
+        setMessage(
+          error.response?.data?.message ||
+            "Could not load complaints. Please login again."
+        );
       }
     };
 
@@ -42,7 +47,10 @@ function ComplaintStatus() {
             );
           }
         } catch (error) {
-          console.log(error);
+          setMessage(
+            error.response?.data?.message ||
+              "Could not load complaints. Please login again."
+          );
         }
       };
 
@@ -56,6 +64,8 @@ function ComplaintStatus() {
   const updateStatus =
     async (id, status) => {
       try {
+        setMessage("");
+
         await API.put(
           `/complaints/${id}`,
           {
@@ -65,7 +75,10 @@ function ComplaintStatus() {
 
         fetchComplaints();
       } catch (error) {
-        console.log(error);
+        setMessage(
+          error.response?.data?.message ||
+            "Could not update status. Please login again."
+        );
       }
     };
 
@@ -74,6 +87,12 @@ function ComplaintStatus() {
       <h2 className="page-title">
         Update Complaint Status
       </h2>
+
+      {message && (
+        <p className="page-message error">
+          {message}
+        </p>
+      )}
 
       <div className="complaint-grid">
         {complaints.map(
@@ -98,6 +117,9 @@ function ComplaintStatus() {
               </p>
 
               <select
+                value={
+                  complaint.status
+                }
                 onChange={(
                   e
                 ) =>

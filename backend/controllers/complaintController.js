@@ -106,6 +106,8 @@ export const searchComplaint =
               req.query.location || "",
             $options: "i",
           },
+        }).sort({
+          createdAt: -1,
         });
 
       res.json(complaints);

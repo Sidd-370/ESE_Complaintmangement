@@ -17,6 +17,10 @@ function ComplaintForm() {
       location: "",
       status: "Pending",
     });
+  const [message, setMessage] =
+    useState("");
+  const [isError, setIsError] =
+    useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -30,6 +34,8 @@ function ComplaintForm() {
     e
   ) => {
     e.preventDefault();
+    setMessage("");
+    setIsError(false);
 
     try {
       await API.post(
@@ -37,8 +43,8 @@ function ComplaintForm() {
         formData
       );
 
-      alert(
-        "Complaint Submitted"
+      setMessage(
+        "Complaint submitted successfully"
       );
 
       setFormData({
@@ -51,7 +57,11 @@ function ComplaintForm() {
         status: "Pending",
       });
     } catch (error) {
-      console.log(error);
+      setIsError(true);
+      setMessage(
+        error.response?.data?.message ||
+          "Could not submit complaint. Please login again."
+      );
     }
   };
 
@@ -70,6 +80,7 @@ function ComplaintForm() {
           name="name"
           value={formData.name}
           onChange={handleChange}
+          required
         />
 
         <input
@@ -78,6 +89,7 @@ function ComplaintForm() {
           name="email"
           value={formData.email}
           onChange={handleChange}
+          required
         />
 
         <input
@@ -86,6 +98,7 @@ function ComplaintForm() {
           name="title"
           value={formData.title}
           onChange={handleChange}
+          required
         />
 
         <textarea
@@ -95,6 +108,7 @@ function ComplaintForm() {
             formData.description
           }
           onChange={handleChange}
+          required
         />
 
         <input
@@ -103,6 +117,7 @@ function ComplaintForm() {
           name="category"
           value={formData.category}
           onChange={handleChange}
+          required
         />
 
         <input
@@ -111,6 +126,7 @@ function ComplaintForm() {
           name="location"
           value={formData.location}
           onChange={handleChange}
+          required
         />
 
         <select
@@ -130,6 +146,18 @@ function ComplaintForm() {
             Resolved
           </option>
         </select>
+
+        {message && (
+          <p
+            className={
+              isError
+                ? "form-message error"
+                : "form-message success"
+            }
+          >
+            {message}
+          </p>
+        )}
 
         <button>
           Submit Complaint

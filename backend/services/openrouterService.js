@@ -17,7 +17,9 @@ const openrouterAPI = async (
     await axios.post(
       "https://openrouter.ai/api/v1/chat/completions",
       {
-        model: "openai/gpt-3.5-turbo",
+        model:
+          process.env.OPENROUTER_MODEL ||
+          "openai/gpt-5.2",
         messages: [
           {
             role: "user",

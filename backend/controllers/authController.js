@@ -19,9 +19,24 @@ export const signup = async (
       await User.findOne({ email });
 
     if (userExists) {
+      const passwordMatches =
+        await bcrypt.compare(
+          password,
+          userExists.password
+        );
+
+      if (passwordMatches) {
+        return res.json({
+          _id: userExists._id,
+          token: generateToken(
+            userExists._id
+          ),
+        });
+      }
+
       return res.status(400).json({
         message:
-          "User already exists",
+          "User already exists. Please login with the correct password.",
       });
     }
 

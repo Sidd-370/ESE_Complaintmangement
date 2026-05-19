@@ -19,7 +19,6 @@ import ComplaintList from "./pages/ComplaintList";
 import ComplaintStatus from "./pages/ComplaintStatus";
 
 import AIAnalysis from "./pages/AIAnalysis";
-import ChatWidget from "./components/ChatWidget";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -84,8 +83,6 @@ function App() {
           />
         </Routes>
       </div>
-
-      <ChatWidget />
     </BrowserRouter>
   );
 }

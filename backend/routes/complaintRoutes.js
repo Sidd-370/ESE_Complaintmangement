@@ -36,12 +36,6 @@ router.get(
   searchComplaint
 );
 
-router.get(
-  "/search/location",
-  protect,
-  searchComplaint
-);
-
 router.delete(
   "/:id",
   protect,

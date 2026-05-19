@@ -20,6 +20,22 @@
   flex-wrap: wrap;
 
   gap: 15px;
+
+  align-items: flex-start;
+}
+
+.filter-btn {
+  background: #2563eb;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  padding: 12px 18px;
 }
 
 .complaint-grid {
@@ -62,4 +78,14 @@
   margin-top: 12px;
 
   padding: 10px 14px;
+}
+
+.page-message {
+  margin: 0 0 16px;
+
+  font-size: 14px;
+}
+
+.page-message.error {
+  color: #b91c1c;
 }

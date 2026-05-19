@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useState,
 } from "react";
 
@@ -12,10 +13,51 @@ function AIAnalysis() {
 
   const [result, setResult] =
     useState("");
+  const [complaints, setComplaints] =
+    useState([]);
+  const [message, setMessage] =
+    useState("");
+  const [isLoading, setIsLoading] =
+    useState(false);
+
+  useEffect(() => {
+    const loadComplaints =
+      async () => {
+        try {
+          const res =
+            await API.get(
+              "/complaints"
+            );
+
+          setComplaints(
+            res.data
+          );
+        } catch (error) {
+          setMessage(
+            error.response?.data?.message ||
+              "Could not load complaints."
+          );
+        }
+      };
+
+    loadComplaints();
+  }, []);
 
   const analyzeComplaint =
     async () => {
+      setMessage("");
+      setResult("");
+
+      if (!complaintId) {
+        setMessage(
+          "Select a complaint to analyze."
+        );
+        return;
+      }
+
       try {
+        setIsLoading(true);
+
         const res =
           await API.post(
             "/ai/analyze",
@@ -28,7 +70,12 @@ function AIAnalysis() {
           res.data.result
         );
       } catch (error) {
-        console.log(error);
+        setMessage(
+          error.response?.data?.message ||
+            "AI analysis failed."
+        );
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -38,27 +85,51 @@ function AIAnalysis() {
         AI Complaint Analysis
       </h2>
 
-      <input
-        type="text"
-        placeholder="Enter Complaint ID"
+      <select
         value={complaintId}
         onChange={(e) =>
           setComplaintId(
             e.target.value
           )
         }
-      />
+      >
+        <option value="">
+          Select complaint
+        </option>
+
+        {complaints.map(
+          (complaint) => (
+            <option
+              key={complaint._id}
+              value={complaint._id}
+            >
+              {complaint.title} -{" "}
+              {complaint.location}
+            </option>
+          )
+        )}
+      </select>
 
       <button
         onClick={
           analyzeComplaint
         }
+        disabled={isLoading}
       >
-        Analyze Complaint
+        {isLoading
+          ? "Analyzing..."
+          : "Analyze Complaint"}
       </button>
 
+      {message && (
+        <p className="ai-message error">
+          {message}
+        </p>
+      )}
+
       <div className="ai-result">
-        {result}
+        {result ||
+          "AI priority, department, summary, and auto-response will appear here."}
       </div>
     </div>
   );

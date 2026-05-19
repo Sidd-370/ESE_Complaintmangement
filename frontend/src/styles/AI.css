@@ -8,7 +8,7 @@
   box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
-.ai-box input {
+.ai-box select {
   width: 100%;
 
   padding: 12px;
@@ -18,6 +18,16 @@
   border-radius: 8px;
 
   margin: 20px 0;
+}
+
+.ai-message {
+  margin-top: 16px;
+
+  font-size: 14px;
+}
+
+.ai-message.error {
+  color: #b91c1c;
 }
 
 .ai-box button {
@@ -34,6 +44,12 @@
   cursor: pointer;
 }
 
+.ai-box button:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
 .ai-result {
   margin-top: 30px;
 
@@ -46,4 +62,6 @@
   white-space: pre-wrap;
 
   line-height: 1.8;
+
+  color: #334155;
 }

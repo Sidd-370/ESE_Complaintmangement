@@ -2,16 +2,28 @@ import {
   useState,
 } from "react";
 
+import {
+  useNavigate,
+} from "react-router-dom";
+
 import API from "../api/api";
 
 import "../styles/Auth.css";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] =
     useState({
       email: "",
       password: "",
     });
+  const [message, setMessage] =
+    useState("");
+  const [isError, setIsError] =
+    useState(false);
+  const [isSubmitting, setIsSubmitting] =
+    useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -25,6 +37,9 @@ function Login() {
     e
   ) => {
     e.preventDefault();
+    setMessage("");
+    setIsError(false);
+    setIsSubmitting(true);
 
     try {
       const res =
@@ -33,14 +48,29 @@ function Login() {
           formData
         );
 
+      if (!res.data?.token) {
+        throw new Error(
+          "Login did not return a token."
+        );
+      }
+
       localStorage.setItem(
         "token",
         res.data.token
       );
 
-      alert("Login Success");
+      navigate("/add-complaint", {
+        replace: true,
+      });
     } catch (error) {
-      console.log(error);
+      setIsError(true);
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "Login failed. Please check your email and password."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -57,6 +87,7 @@ function Login() {
           name="email"
           value={formData.email}
           onChange={handleChange}
+          required
         />
 
         <input
@@ -65,10 +96,25 @@ function Login() {
           name="password"
           value={formData.password}
           onChange={handleChange}
+          required
         />
 
-        <button>
-          Login
+        {message && (
+          <p
+            className={
+              isError
+                ? "auth-message error"
+                : "auth-message success"
+            }
+          >
+            {message}
+          </p>
+        )}
+
+        <button disabled={isSubmitting}>
+          {isSubmitting
+            ? "Logging in..."
+            : "Login"}
         </button>
       </form>
     </div>

@@ -11,7 +11,6 @@ MERN stack complaint management application for the AIML ESE case study.
 - Complaint status update
 - Complaint deletion
 - AI complaint analysis for urgency, department suggestion, summary, and auto response
-- Floating lower-right chatbot widget for project support and complaint guidance
 - Protected frontend pages and protected backend APIs
 
 ## Tech Stack
@@ -32,7 +31,6 @@ MERN stack complaint management application for the AIML ESE case study.
 - `PUT /api/complaints/:id`
 - `DELETE /api/complaints/:id`
 - `POST /api/ai/analyze`
-- `POST /api/ai/chat`
 
 Protected APIs require:
 
@@ -77,11 +75,11 @@ npm install
 npm run dev
 ```
 
-Smoke test (automated API checks):
+Smoke test (automated API checks, with backend running):
 
 ```bash
 # from project root
-npm run smoke
+node scripts/smokeTest.js
 ```
 
 The `smoke` script will create a temporary user, create a complaint, update its status, call the AI analysis endpoint, and delete the complaint. Check console output for JSON steps.

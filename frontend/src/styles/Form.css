@@ -54,6 +54,27 @@
   cursor: pointer;
 }
 
+.form-message {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+.form-message.error,
+.page-message.error {
+  color: #b91c1c;
+}
+
+.form-message.success {
+  color: #047857;
+}
+
+.page-message {
+  margin: 0 0 16px;
+
+  font-size: 14px;
+}
+
 @media(max-width:700px) {
   .form-box {
     width: 100%;
